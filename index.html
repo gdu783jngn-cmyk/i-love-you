@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I Love You ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;height:100vh;overflow:hidden;background:#050505;
+display:flex;align-items:center;justify-content:center;
+font-family:Georgia,serif;color:white
+}
+.heart{position:relative;width:90vw;max-width:600px;height:80vh}
+.love{
+position:absolute;transform:translate(-50%,-50%);
+white-space:nowrap;font-size:11px;color:#ff4565;
+text-shadow:0 0 8px #ff1744;
+animation:glow 2s infinite alternate
+}
+@keyframes glow{from{opacity:.3}to{opacity:1}}
+.center{
+position:absolute;z-index:5;left:50%;top:50%;
+transform:translate(-50%,-50%);
+font-size:clamp(32px,7vw,65px);font-weight:bold;
+white-space:nowrap;text-shadow:0 0 10px white,0 0 30px #ff1744
+}
+</style>
+</head>
+<body>
+
+<div class="heart" id="heart">
+<div class="center">I Love You ❤️</div>
+</div>
+
+<script>
+const heart=document.getElementById("heart");
+
+for(let i=0;i<180;i++){
+let t=Math.random()*Math.PI*2;
+let r=Math.random()*.95+.05;
+
+let x=16*Math.pow(Math.sin(t),3)*r;
+let y=(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*r;
+
+let s=document.createElement("span");
+s.className="love";
+s.textContent="I love you";
+s.style.left=(50+x*2.25)+"%";
+s.style.top=(49-y*2.05)+"%";
+s.style.fontSize=(7+Math.random()*6)+"px";
+s.style.animationDelay=Math.random()*2+"s";
+
+heart.appendChild(s);
+}
+</script>
+
+</body>
+</html>
